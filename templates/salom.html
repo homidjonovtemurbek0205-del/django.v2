@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FN41 Blog & Kutubxona</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header class="salom">
+        <h1>FN41 blog</h1>
+    </header>
+
+    <main>
+        <div class="logo-area">
+            <img src="{% static 'images/kunuzlogo.svg' %}" alt="Kun.uz Logo">
+        </div>
+
+        <div class="table-container">
+            <h2>Kitoblar Ma'lumotlari Jadvali</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Kitob Nomi</th>
+                        <th>Muallif</th>
+                        <th>Narxi</th>
+                        <th>Tavsif</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for book in books %}
+                    <tr>
+                        <td>{{ book.id }}</td>
+                        <td class="book-title">{{ book.title }}</td>
+                        <td>{{ book.author }}</td>
+                        <td class="price">${{ book.price }}</td>
+                        <td>{{ book.description }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center;">Hozircha kitoblar ro'yxati bo'sh.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="salom">
+        <p>&copy; 2026 FN41 Blog. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+</body>
+</html>
